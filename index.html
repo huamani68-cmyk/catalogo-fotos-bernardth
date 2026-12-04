@@ -3,260 +3,134 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex, nofollow" />
-  <title>Catálogo Oficial de Fotos - Bernardth HUAMANI</title>
+  <title>Catálogo Oficial de Fotos — Bernardth HUAMANI</title>
   <style>
     :root {
       --bg: #0f172a;
-      --panel: #1e293b;
-      --card: #162032;
+      --card: #1e293b;
+      --card-2: #162033;
+      --border: #334155;
       --text: #f8fafc;
       --muted: #94a3b8;
-      --accent: #eab308;
-      --accent-dark: #ca8a04;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
       --green: #16a34a;
-      --green-dark: #15803d;
-      --border: #334155;
+      --green-hover: #15803d;
+      --danger: #dc2626;
     }
 
-    * {
-      box-sizing: border-box;
-      user-select: none;
-      -webkit-user-select: none;
-      -webkit-touch-callout: none;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      margin: 0;
-      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.45;
-    }
-
-    #lockScreen {
-      position: fixed;
-      inset: 0;
-      background: radial-gradient(circle at top, #1e293b, #090d16);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 9999;
-    }
-
-    .lock-box {
-      width: 100%;
-      max-width: 420px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 28px;
-      text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-    }
-
-    .lock-box h1 {
-      margin: 0 0 8px;
-      font-size: 1.35rem;
-      color: var(--accent);
-    }
-
-    .lock-box p {
-      margin: 0 0 18px;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .lock-input {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 1rem;
-      text-align: center;
-      letter-spacing: 2px;
-      margin-bottom: 12px;
-      user-select: text;
-      -webkit-user-select: text;
-    }
-
-    .btn {
-      border: none;
-      border-radius: 10px;
-      padding: 11px 16px;
-      font-weight: 600;
-      cursor: pointer;
-      font-size: 0.92rem;
-      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
-    }
-
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #0f172a;
-      width: 100%;
-    }
-
-    .btn-primary:hover {
-      background: var(--accent-dark);
-    }
-
-    .btn-green {
-      background: var(--green);
-      color: #ffffff;
-    }
-
-    .btn-green:hover {
-      background: var(--green-dark);
-    }
-
-    .btn-outline {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-outline:hover {
-      background: rgba(255, 255, 255, 0.06);
-    }
-
-    .error-msg {
-      color: #fca5a5;
-      font-size: 0.85rem;
-      margin-top: 8px;
-      min-height: 20px;
+      line-height: 1.5;
+      padding-bottom: 48px;
     }
 
     header {
-      background: var(--panel);
+      background: #111827;
       border-bottom: 1px solid var(--border);
-      padding: 18px 20px;
+      padding: 16px 24px;
       position: sticky;
       top: 0;
-      z-index: 100;
-    }
-
-    .header-inner {
-      max-width: 1320px;
-      margin: 0 auto;
+      z-index: 30;
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 12px;
       align-items: center;
       justify-content: space-between;
     }
 
-    .brand h1 {
-      margin: 0;
-      font-size: 1.25rem;
-      color: var(--accent);
-    }
+    .brand h1 { font-size: 1.25rem; color: var(--accent); font-weight: 700; }
+    .brand p { font-size: 0.85rem; color: var(--muted); }
 
-    .brand small {
-      color: var(--muted);
-      display: block;
-      font-size: 0.82rem;
-    }
-
-    .controls-bar {
-      max-width: 1320px;
-      margin: 16px auto;
-      padding: 0 20px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 14px;
-    }
-
-    .card-panel {
-      background: var(--panel);
+    button {
+      cursor: pointer;
       border: 1px solid var(--border);
-      border-radius: 14px;
+      background: var(--card);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: 0.15s ease;
+    }
+
+    button:hover { background: #273549; }
+    .btn-primary { background: var(--green); border-color: var(--green); color: #fff; }
+    .btn-primary:hover { background: var(--green-hover); }
+    .btn-danger { background: transparent; border-color: var(--danger); color: #fca5a5; }
+    .btn-danger:hover { background: rgba(220, 38, 38, 0.15); }
+
+    main { max-width: 1200px; margin: 24px auto 0; padding: 0 20px; }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
       padding: 16px;
     }
 
-    .card-panel h2 {
-      margin: 0 0 10px;
-      font-size: 1rem;
-      color: var(--accent);
-    }
+    .panel h2 { font-size: 1rem; margin-bottom: 12px; color: var(--accent); }
 
-    .option-group {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .option-radio {
+    .choice-box {
       display: flex;
       align-items: flex-start;
-      gap: 9px;
-      background: var(--bg);
-      border: 1px solid var(--border);
+      gap: 10px;
       padding: 10px 12px;
-      border-radius: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      margin-bottom: 10px;
       cursor: pointer;
-      font-size: 0.88rem;
     }
 
-    .option-radio input {
-      margin-top: 3px;
-      accent-color: var(--accent);
-    }
+    .choice-box:last-child { margin-bottom: 0; }
+    .choice-box input { margin-top: 3px; accent-color: var(--accent); transform: scale(1.15); }
+    .choice-title { font-weight: 700; font-size: 0.95rem; display: block; }
+    .choice-desc { font-size: 0.82rem; color: var(--muted); display: block; }
 
-    .price-list {
-      margin: 0;
-      padding-left: 18px;
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
-
-    .price-list li {
-      margin-bottom: 4px;
-    }
+    .scale-list { list-style: none; font-size: 0.9rem; color: #e2e8f0; }
+    .scale-list li { padding: 4px 0; border-bottom: 1px dashed rgba(148, 163, 184, 0.2); }
+    .scale-list li:last-child { border-bottom: none; }
 
     .toolbar {
-      max-width: 1320px;
-      margin: 10px auto 16px;
-      padding: 0 20px;
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
       align-items: center;
       justify-content: space-between;
+      margin-bottom: 18px;
     }
 
-    .toolbar-left,
-    .toolbar-right {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
+    .search-group { display: flex; gap: 8px; flex: 1; min-width: 240px; max-width: 420px; }
 
-    .search-input {
-      padding: 9px 12px;
-      border-radius: 10px;
+    input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
       border: 1px solid var(--border);
-      background: var(--panel);
+      background: var(--card);
       color: var(--text);
-      font-size: 0.9rem;
-      min-width: 210px;
-      user-select: text;
-      -webkit-user-select: text;
+      font-size: 0.92rem;
     }
+
+    input[type="text"]::placeholder { color: var(--muted); }
+
+    .status-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; font-size: 0.9rem; color: var(--muted); }
 
     .gallery {
-      max-width: 1320px;
-      margin: 0 auto 36px;
-      padding: 0 20px;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
       gap: 16px;
     }
 
@@ -270,695 +144,350 @@
       justify-content: space-between;
     }
 
-    .photo-card.selected {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 1px var(--accent);
-    }
-
-    .img-wrap {
+    .photo-frame {
       position: relative;
-      aspect-ratio: 3 / 4;
       background: #090d16;
+      aspect-ratio: 3 / 4;
       overflow: hidden;
+      user-select: none;
     }
 
-    .img-wrap img {
+    .photo-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      pointer-events: none;
       -webkit-user-drag: none;
     }
 
-    .shield-layer {
+    .watermark-overlay {
       position: absolute;
       inset: 0;
-      background: transparent;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      pointer-events: auto;
-    }
-
-    .diag-watermark {
-      color: rgba(255, 255, 255, 0.22);
-      font-weight: 700;
-      font-size: 0.95rem;
-      transform: rotate(-28deg);
-      letter-spacing: 1px;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
       pointer-events: none;
-    }
-
-    .photo-meta {
-      padding: 10px 12px;
       display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .photo-name {
-      font-size: 0.85rem;
-      font-weight: 600;
-      word-break: break-all;
-    }
-
-    .qty-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    .qty-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--panel);
-      color: var(--text);
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .qty-btn:hover {
-      background: #283548;
-    }
-
-    .qty-val {
-      font-weight: 700;
-      font-size: 0.92rem;
-      min-width: 58px;
-      text-align: center;
-    }
-
-    .pagination {
-      max-width: 1320px;
-      margin: 0 auto 50px;
-      padding: 0 20px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
       align-items: center;
       justify-content: center;
+      transform: rotate(-24deg);
+      color: rgba(255, 255, 255, 0.24);
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
     }
+
+    .photo-body { padding: 12px; }
+    .photo-name { font-weight: 700; font-size: 0.95rem; margin-bottom: 8px; word-break: break-word; }
+    .photo-btn { width: 100%; }
+    .photo-btn.selected { background: var(--accent); border-color: var(--accent); color: #111827; }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.8);
+      background: rgba(0, 0, 0, 0.72);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 2000;
+      z-index: 50;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
-    .modal-box {
-      width: 100%;
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
       max-width: 640px;
+      width: 100%;
       max-height: 90vh;
       overflow-y: auto;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
+      padding: 20px;
     }
 
     .modal-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
       margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
     }
 
-    .modal-header h2 {
-      margin: 0;
-      font-size: 1.15rem;
-      color: var(--accent);
+    .modal-header h3 { font-size: 1.1rem; color: var(--accent); }
+    .cart-items { margin: 12px 0; display: flex; flex-direction: column; gap: 8px; }
+
+    .cart-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.9rem;
     }
 
-    .summary-items {
-      background: var(--bg);
+    .summary-box {
+      background: var(--card-2);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 12px;
-      max-height: 200px;
-      overflow-y: auto;
-      margin-bottom: 14px;
-      font-size: 0.88rem;
+      padding: 14px;
+      margin: 14px 0;
+      font-size: 0.92rem;
     }
 
-    .summary-row {
+    .summary-line { display: flex; justify-content: space-between; margin-bottom: 6px; }
+
+    .summary-total {
       display: flex;
       justify-content: space-between;
-      padding: 4px 0;
-      border-bottom: 1px dashed rgba(148, 163, 184, 0.2);
-    }
-
-    .summary-row:last-child {
-      border-bottom: none;
-    }
-
-    .proposal-box {
-      background: rgba(234, 179, 8, 0.08);
-      border: 1px solid rgba(234, 179, 8, 0.35);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 14px;
-      font-size: 0.9rem;
-    }
-
-    .total-highlight {
-      font-size: 1.25rem;
+      font-size: 1.1rem;
       font-weight: 800;
       color: var(--accent);
-      margin-top: 6px;
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      margin-top: 8px;
     }
 
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 10px;
+    .yape-note {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
       margin-bottom: 14px;
     }
 
-    .form-grid input {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 0.9rem;
-      user-select: text;
-      -webkit-user-select: text;
-    }
-
-    .modal-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: flex-end;
-    }
-
-    .empty-state {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 40px 20px;
-      background: var(--panel);
-      border: 1px dashed var(--border);
-      border-radius: 14px;
-      color: var(--muted);
-    }
+    .modal-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
   </style>
 </head>
 <body>
-
-  <div id="lockScreen">
-    <div class="lock-box">
-      <h1>Acceso Privado de Promoción</h1>
-      <p>Catálogo de Fotos — <strong>Bernardth HUAMANI</strong><br />Ingresa el código exclusivo compartido por WhatsApp.</p>
-      <input type="password" id="accessCodeInput" class="lock-input" placeholder="Código de acceso" autocomplete="off" />
-      <button type="button" class="btn btn-primary" id="unlockBtn">Ingresar al Catálogo</button>
-      <div class="error-msg" id="lockError"></div>
-    </div>
-  </div>
-
   <header>
-    <div class="header-inner">
-      <div class="brand">
-        <h1>Catálogo de Fotos — Bernardth HUAMANI</h1>
-        <small>Vistas previas protegidas con marca de agua • Entrega del lunes 7 al viernes 11 de diciembre</small>
-      </div>
-      <div class="toolbar-right">
-        <button type="button" class="btn btn-outline" id="btnSelectFolder">Cargar Carpeta / Fotos Livianas</button>
-        <input type="file" id="folderPicker" webkitdirectory directory multiple accept="image/*" style="display:none" />
-        <button type="button" class="btn btn-green" id="btnOpenCart">Ver Carrito y Propuesta (<span id="headerCount">0</span>)</button>
-      </div>
+    <div class="brand">
+      <h1>Catálogo de Fotos — Bernardth HUAMANI</h1>
+      <p>Vistas previas protegidas con marca de agua • Entrega del lunes 7 al viernes 11 de diciembre</p>
     </div>
+    <button class="btn-primary" id="btnOpenCart">Ver Carrito y Propuesta (<span id="cartCount">0</span>)</button>
   </header>
 
-  <section class="controls-bar">
-    <div class="card-panel">
-      <h2>1. Elige el Formato de Entrega</h2>
-      <div class="option-group">
-        <label class="option-radio">
+  <main>
+    <section class="options-grid">
+      <div class="panel">
+        <h2>1. Elige el Formato de Entrega</h2>
+        <label class="choice-box">
           <input type="radio" name="formato" value="impreso" checked />
-          <div>
-            <strong>Impresas en laboratorio</strong><br />
-            <span style="color:var(--muted); font-size:0.82rem;">Tarifa base de paquetes • Entrega del 7 al 11 de diciembre</span>
-          </div>
+          <span>
+            <span class="choice-title">Impresas en laboratorio</span>
+            <span class="choice-desc">Tarifa base de paquetes • Entrega del 7 al 11 de diciembre</span>
+          </span>
         </label>
-        <label class="option-radio">
+        <label class="choice-box">
           <input type="radio" name="formato" value="digital" />
-          <div>
-            <strong>Archivo digital en alta calidad (+30%)</strong><br />
-            <span style="color:var(--muted); font-size:0.82rem;">Aplica 30% de diferencia sobre el cálculo base</span>
-          </div>
+          <span>
+            <span class="choice-title">Archivo digital en alta calidad (-30%)</span>
+            <span class="choice-desc">Aplica 30% de descuento sobre el cálculo del paquete impreso</span>
+          </span>
         </label>
       </div>
-    </div>
 
-    <div class="card-panel">
-      <h2>2. Acabado de las Fotos</h2>
-      <div class="option-group">
-        <label class="option-radio">
+      <div class="panel">
+        <h2>2. Acabado de las Fotos</h2>
+        <label class="choice-box">
           <input type="radio" name="acabado" value="Con distinción de la promoción" checked />
-          <div>
-            <strong>Con distinción de la promoción</strong>
-          </div>
+          <span>
+            <span class="choice-title">Con distinción de la promoción</span>
+            <span class="choice-desc">Incluye presentación promocional</span>
+          </span>
         </label>
-        <label class="option-radio">
-          <input type="radio" name="acabado" value="Natural" />
-          <div>
-            <strong>Natural (sin distinción)</strong>
-          </div>
+        <label class="choice-box">
+          <input type="radio" name="acabado" value="Natural (sin distinción)" />
+          <span>
+            <span class="choice-title">Natural (sin distinción)</span>
+            <span class="choice-desc">Sin distintivo promocional adicional</span>
+          </span>
         </label>
+      </div>
+
+      <div class="panel">
+        <h2>3. Escala de Paquetes (Base Impresa)</h2>
+        <ul class="scale-list">
+          <li><strong>1 foto:</strong> S/ 5.00</li>
+          <li><strong>3 fotos:</strong> S/ 12.00</li>
+          <li><strong>6 fotos:</strong> S/ 20.00</li>
+          <li><strong>Foto adicional ilimitada:</strong> S/ 2.50 c/u</li>
+          <li><strong>Digital alta calidad:</strong> 30% de descuento sobre el total impreso</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div class="search-group">
+        <input type="text" id="searchInput" placeholder="Buscar código de foto (ej. DSC07171)" />
+        <button type="button" id="btnClearSearch">Limpiar</button>
+      </div>
+      <div class="status-bar">
+        <span id="statusText">Cargando fotos desde GitHub...</span>
+        <button type="button" class="btn-danger" id="btnClearCart">Vaciar Carrito</button>
       </div>
     </div>
 
-    <div class="card-panel">
-      <h2>3. Escala de Paquetes (Base Impresa)</h2>
-      <ul class="price-list">
-        <li><strong>1 foto:</strong> S/ 5.00</li>
-        <li><strong>3 fotos:</strong> S/ 12.00</li>
-        <li><strong>6 fotos:</strong> S/ 20.00</li>
-        <li><strong>Foto adicional ilimitada:</strong> S/ 2.50 c/u</li>
-        <li><strong>Digital alta calidad:</strong> +30% sobre el total base</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="toolbar">
-    <div class="toolbar-left">
-      <input type="text" id="searchInput" class="search-input" placeholder="Buscar código de foto (ej. DSC07171)..." />
-      <button type="button" class="btn btn-outline" id="btnClearSearch">Limpiar</button>
-    </div>
-    <div class="toolbar-right">
-      <span id="statusInfo" style="color:var(--muted); font-size:0.86rem;"></span>
-      <button type="button" class="btn btn-outline" id="btnClearCart">Vaciar Carrito</button>
-    </div>
-  </section>
-
-  <main class="gallery" id="gallery"></main>
-
-  <div class="pagination" id="pagination"></div>
+    <section class="gallery" id="gallery"></section>
+  </main>
 
   <div class="modal-backdrop" id="cartModal" aria-hidden="true">
-    <div class="modal-box">
+    <div class="modal">
       <div class="modal-header">
-        <h2>Resumen de Selección y Propuesta de Compra</h2>
-        <button type="button" class="btn btn-outline" id="btnCloseCart">Cerrar</button>
+        <h3>Resumen de Pedido y Propuesta</h3>
+        <button type="button" id="btnCloseCart">Cerrar</button>
       </div>
 
-      <div id="cartSummaryList" class="summary-items"></div>
+      <div id="cartItems" class="cart-items"></div>
 
-      <div class="proposal-box" id="proposalBox"></div>
+      <div class="summary-box">
+        <div class="summary-line">
+          <span>Cantidad de fotos:</span>
+          <strong id="sumQty">0</strong>
+        </div>
+        <div class="summary-line">
+          <span>Formato seleccionado:</span>
+          <strong id="sumFormat">Impresas en laboratorio</strong>
+        </div>
+        <div class="summary-line">
+          <span>Acabado:</span>
+          <strong id="sumFinish">Con distinción de la promoción</strong>
+        </div>
+        <div class="summary-line">
+          <span>Subtotal paquete impreso:</span>
+          <strong id="sumBase">S/ 0.00</strong>
+        </div>
+        <div class="summary-line" id="discountRow" style="display: none; color: #86efac;">
+          <span>Descuento Digital Alta Calidad (-30%):</span>
+          <strong id="sumDiscount">- S/ 0.00</strong>
+        </div>
+        <div class="summary-total">
+          <span>Total a pagar:</span>
+          <span id="sumTotal">S/ 0.00</span>
+        </div>
+      </div>
 
-      <div class="form-grid">
-        <input type="text" id="clientName" placeholder="Nombre del padre/madre o alumno" />
-        <input type="text" id="clientPromo" placeholder="Promoción / Sección (opcional)" />
+      <div class="yape-note">
+        Al enviar tu pedido a WhatsApp (<strong>923847450</strong>), adjunta tu <strong>captura de pantalla de Yape</strong> en el chat para verificar tu pago y preparar tus fotos.
       </div>
 
       <div class="modal-actions">
-        <button type="button" class="btn btn-outline" id="btnCopySummary">Copiar Propuesta</button>
-        <button type="button" class="btn btn-green" id="btnSendWhatsApp">Enviar Pedido por WhatsApp (923847450)</button>
+        <button type="button" class="btn-primary" id="btnSendWhatsApp">Enviar Pedido por WhatsApp</button>
       </div>
     </div>
   </div>
 
   <script>
-    const CODIGO_ACCESO = "PROMO2026";
-    const CARPETA_WEB = "FOTOS/";
-    const NUMERO_CONTACTO = "923847450";
-    const FECHAS_ENTREGA = "del lunes 7 al viernes 11 de diciembre";
-    const POR_PAGINA = 24;
-    const LISTA_FOTOS_SERVIDOR = [];
+    const GITHUB_OWNER = "huamani68-cmyk";
+    const GITHUB_REPO = "catalogo-fotos-bernardth";
+    const GITHUB_BRANCH = "main";
+    const WHATSAPP_NUMBER = "51923847450";
 
-    let fotos = [];
-    let carrito = {};
-    let paginaActual = 1;
-    let filtroTexto = "";
+    const FALLBACK_PHOTOS = [
+      "DSC07171.jpg", "DSC07172.jpg", "DSC07173.jpg", "DSC07174.jpg", "DSC07175.jpg",
+      "DSC07176.jpg", "DSC07177.jpg", "DSC07178.jpg", "DSC07179.jpg", "DSC07180.jpg"
+    ];
 
-    document.addEventListener("contextmenu", (e) => {
-      e.preventDefault();
-    });
-
-    document.addEventListener("dragstart", (e) => {
-      e.preventDefault();
-    });
-
-    const lockScreen = document.getElementById("lockScreen");
-    const accessCodeInput = document.getElementById("accessCodeInput");
-    const unlockBtn = document.getElementById("unlockBtn");
-    const lockError = document.getElementById("lockError");
-
-    function intentarDesbloquear() {
-      const ingresado = accessCodeInput.value.trim();
-      if (ingresado === CODIGO_ACCESO) {
-        lockScreen.style.display = "none";
-      } else {
-        lockError.textContent = "Código incorrecto. Verifica el código enviado por WhatsApp.";
-      }
-    }
-
-    unlockBtn.addEventListener("click", intentarDesbloquear);
-    accessCodeInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") intentarDesbloquear();
-    });
-
-    function calcularSubtotalBase(cantidadTotal) {
-      if (cantidadTotal <= 0) return 0;
-      if (cantidadTotal === 1) return 5.0;
-      if (cantidadTotal === 2) return 10.0;
-      if (cantidadTotal === 3) return 12.0;
-      if (cantidadTotal === 4) return 15.0;
-      if (cantidadTotal === 5) return 17.5;
-      if (cantidadTotal === 6) return 20.0;
-      const extras = cantidadTotal - 6;
-      return 20.0 + extras * 2.5;
-    }
-
-    function obtenerFormatoSeleccionado() {
-      const checked = document.querySelector('input[name="formato"]:checked');
-      return checked ? checked.value : "impreso";
-    }
-
-    function obtenerAcabadoSeleccionado() {
-      const checked = document.querySelector('input[name="acabado"]:checked');
-      return checked ? checked.value : "Con distinción de la promoción";
-    }
-
-    function calcularPropuesta() {
-      const entradas = Object.entries(carrito).filter(([, cant]) => cant > 0);
-      const totalFotos = entradas.reduce((acc, [, cant]) => acc + cant, 0);
-      const base = calcularSubtotalBase(totalFotos);
-      const formato = obtenerFormatoSeleccionado();
-      const diferenciaDigital = formato === "digital" ? base * 0.3 : 0;
-      const totalFinal = base + diferenciaDigital;
-
-      return {
-        entradas,
-        totalFotos,
-        base,
-        formato,
-        etiquetaFormato: formato === "digital" ? "Archivo digital en alta calidad (+30%)" : "Impresas en laboratorio",
-        acabado: obtenerAcabadoSeleccionado(),
-        diferenciaDigital,
-        totalFinal
-      };
-    }
-
-    function inicializarFotosServidor() {
-      if (Array.isArray(LISTA_FOTOS_SERVIDOR) && LISTA_FOTOS_SERVIDOR.length > 0) {
-        fotos = LISTA_FOTOS_SERVIDOR
-          .slice()
-          .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }))
-          .map((nombre, idx) => ({
-            id: idx + 1,
-            nombre,
-            src: CARPETA_WEB + encodeURIComponent(nombre),
-            isObjectUrl: false
-          }));
-      }
-      renderizarTodo();
-    }
-
-    const folderPicker = document.getElementById("folderPicker");
-    document.getElementById("btnSelectFolder").addEventListener("click", () => {
-      folderPicker.click();
-    });
-
-    folderPicker.addEventListener("change", (e) => {
-      const archivos = Array.from(e.target.files || []).filter((f) =>
-        /\.(jpg|jpeg|png|webp)$/i.test(f.name)
-      );
-
-      fotos.forEach((item) => {
-        if (item.isObjectUrl && item.src) {
-          URL.revokeObjectURL(item.src);
-        }
-      });
-
-      archivos.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: "base" }));
-
-      fotos = archivos.map((file, idx) => ({
-        id: idx + 1,
-        nombre: file.name,
-        src: URL.createObjectURL(file),
-        isObjectUrl: true
-      }));
-
-      paginaActual = 1;
-      renderizarTodo();
-    });
+    let photos = [...FALLBACK_PHOTOS];
+    const selectedPhotos = new Set();
 
     const galleryEl = document.getElementById("gallery");
-    const paginationEl = document.getElementById("pagination");
-    const statusInfoEl = document.getElementById("statusInfo");
-    const headerCountEl = document.getElementById("headerCount");
+    const statusTextEl = document.getElementById("statusText");
+    const searchInputEl = document.getElementById("searchInput");
+    const btnClearSearchEl = document.getElementById("btnClearSearch");
+    const cartCountEl = document.getElementById("cartCount");
+    const btnClearCartEl = document.getElementById("btnClearCart");
+    const cartModalEl = document.getElementById("cartModal");
+    const btnOpenCartEl = document.getElementById("btnOpenCart");
+    const btnCloseCartEl = document.getElementById("btnCloseCart");
+    const cartItemsEl = document.getElementById("cartItems");
+    const btnSendWhatsAppEl = document.getElementById("btnSendWhatsApp");
 
-    function obtenerFotosFiltradas() {
-      if (!filtroTexto.trim()) return fotos;
-      const q = filtroTexto.trim().toLowerCase();
-      return fotos.filter((f) => f.nombre.toLowerCase().includes(q));
+    function getSelectedFormat() {
+      return document.querySelector('input[name="formato"]:checked')?.value || "impreso";
     }
 
-    function cambiarCantidad(nombreFoto, delta) {
-      const actual = carrito[nombreFoto] || 0;
-      const siguiente = Math.max(0, actual + delta);
-      if (siguiente === 0) {
-        delete carrito[nombreFoto];
-      } else {
-        carrito[nombreFoto] = siguiente;
+    function getSelectedFinish() {
+      return document.querySelector('input[name="acabado"]:checked')?.value || "Con distinción de la promoción";
+    }
+
+    function calculateBasePrintPrice(qty) {
+      if (qty <= 0) return 0;
+      if (qty === 1) return 5.0;
+      if (qty === 2) return 10.0;
+      if (qty === 3) return 12.0;
+      if (qty === 4) return 15.0;
+      if (qty === 5) return 17.5;
+      if (qty === 6) return 20.0;
+      return 20.0 + (qty - 6) * 2.5;
+    }
+
+    function calculatePricing(qty, format) {
+      const baseTotal = calculateBasePrintPrice(qty);
+      if (format === "digital") {
+        const discount = Number((baseTotal * 0.3).toFixed(2));
+        return { baseTotal, discount, finalTotal: Number((baseTotal - discount).toFixed(2)) };
       }
-      renderizarTodo();
+      return { baseTotal, discount: 0, finalTotal: Number(baseTotal.toFixed(2)) };
     }
 
-    function renderizarGaleria() {
-      const filtradas = obtenerFotosFiltradas();
-      const totalPaginas = Math.max(1, Math.ceil(filtradas.length / POR_PAGINA));
-      if (paginaActual > totalPaginas) paginaActual = totalPaginas;
+    function formatMoney(amount) {
+      return `S/ ${amount.toFixed(2)}`;
+    }
 
-      const inicio = (paginaActual - 1) * POR_PAGINA;
-      const visibles = filtradas.slice(inicio, inicio + POR_PAGINA);
+    function renderGallery() {
+      const query = searchInputEl.value.trim().toLowerCase();
+      const filtered = photos.filter((file) => file.toLowerCase().includes(query));
 
       galleryEl.innerHTML = "";
+      filtered.forEach((file) => {
+        const isSelected = selectedPhotos.has(file);
+        const card = document.createElement("article");
+        card.className = "photo-card";
 
-      if (visibles.length === 0) {
-        galleryEl.innerHTML = `
-          <div class="empty-state">
-            <p><strong>No hay fotos cargadas para mostrar en este momento.</strong></p>
-            <p>Haz clic en <strong>"Cargar Carpeta / Fotos Livianas"</strong> y selecciona tu carpeta <code>FOTOS</code> de 471 imágenes livianas.</p>
+        card.innerHTML = `
+          <div class="photo-frame">
+            <img src="${file}" alt="${file}" loading="lazy" />
+            <div class="watermark-overlay">Bernardth HUAMANI</div>
+          </div>
+          <div class="photo-body">
+            <div class="photo-name">${file}</div>
+            <button type="button" class="photo-btn ${isSelected ? "selected" : ""}">
+              ${isSelected ? "Seleccionada (Quitar)" : "Agregar al Carrito"}
+            </button>
           </div>
         `;
+
+        card.querySelector(".photo-btn").addEventListener("click", () => {
+          if (selectedPhotos.has(file)) selectedPhotos.delete(file);
+          else selectedPhotos.add(file);
+          updateCartBadge();
+          renderGallery();
+        });
+
+        galleryEl.appendChild(card);
+      });
+
+      statusTextEl.textContent = `Mostrando ${filtered.length} de${photos.length} fotos (Total cargadas: ${photos.length})`; }  function updateCartBadge() { cartCountEl.textContent = String(selectedPhotos.size); }  function renderCartModal() { const list = Array.from(selectedPhotos); const qty = list.length; const format = getSelectedFormat(); const finish = getSelectedFinish(); const pricing = calculatePricing(qty, format);  document.getElementById("sumQty").textContent = String(qty); document.getElementById("sumFormat").textContent = format === "digital" ? "Archivo digital en alta calidad (-30\%)" : "Impresas en laboratorio"; document.getElementById("sumFinish").textContent = finish; document.getElementById("sumBase").textContent = formatMoney(pricing.baseTotal);  const discountRowEl = document.getElementById("discountRow"); if (format === "digital" && qty > 0) { discountRowEl.style.display = "flex"; document.getElementById("sumDiscount").textContent = `- ${formatMoney(pricing.discount)}`;
       } else {
-        visibles.forEach((foto) => {
-          const cant = carrito[foto.nombre] || 0;
-          const card = document.createElement("article");
-          card.className = "photo-card" + (cant > 0 ? " selected" : "");
-
-          card.innerHTML = `
-            <div class="img-wrap">
-              <img src="${foto.src}" alt="${foto.nombre}" loading="lazy" />
-              <div class="shield-layer" title="Vista previa protegida — Bernardth HUAMANI">
-                <span class="diag-watermark">Bernardth HUAMANI</span>
-              </div>
-            </div>
-            <div class="photo-meta">
-              <div class="photo-name">${foto.nombre}</div>
-              <div class="qty-controls">
-                <button type="button" class="qty-btn btn-menos" aria-label="Restar unidad">−</button>
-                <span class="qty-val">${cant} und.</span>
-                <button type="button" class="qty-btn btn-mas" aria-label="Sumar unidad">+</button>
-              </div>
-            </div>
-          `;
-
-          card.querySelector(".btn-menos").addEventListener("click", () => cambiarCantidad(foto.nombre, -1));
-          card.querySelector(".btn-mas").addEventListener("click", () => cambiarCantidad(foto.nombre, 1));
-
-          galleryEl.appendChild(card);
-        });
+        discountRowEl.style.display = "none";
       }
 
-      statusInfoEl.textContent = `Mostrando ${visibles.length} de ${filtradas.length} fotos (Total cargadas: ${fotos.length})`;
+      document.getElementById("sumTotal").textContent = formatMoney(pricing.finalTotal);
 
-      paginationEl.innerHTML = "";
-      if (filtradas.length > POR_PAGINA) {
-        const prevBtn = document.createElement("button");
-        prevBtn.type = "button";
-        prevBtn.className = "btn btn-outline";
-        prevBtn.textContent = "Anterior";
-        prevBtn.disabled = paginaActual === 1;
-        prevBtn.addEventListener("click", () => {
-          paginaActual--;
-          renderizarGaleria();
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        });
-
-        const infoPage = document.createElement("span");
-        infoPage.style.color = "var(--muted)";
-        infoPage.textContent = `Página ${paginaActual} de ${totalPaginas}`;
-
-        const nextBtn = document.createElement("button");
-        nextBtn.type = "button";
-        nextBtn.className = "btn btn-outline";
-        nextBtn.textContent = "Siguiente";
-        nextBtn.disabled = paginaActual === totalPaginas;
-        nextBtn.addEventListener("click", () => {
-          paginaActual++;
-          renderizarGaleria();
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        });
-
-        paginationEl.append(prevBtn, infoPage, nextBtn);
-      }
-    }
-
-    function actualizarContadores() {
-      const prop = calcularPropuesta();
-      headerCountEl.textContent = prop.totalFotos;
-    }
-
-    function renderizarTodo() {
-      renderizarGaleria();
-      actualizarContadores();
-    }
-
-    document.getElementById("searchInput").addEventListener("input", (e) => {
-      filtroTexto = e.target.value;
-      paginaActual = 1;
-      renderizarGaleria();
-    });
-
-    document.getElementById("btnClearSearch").addEventListener("click", () => {
-      filtroTexto = "";
-      document.getElementById("searchInput").value = "";
-      paginaActual = 1;
-      renderizarGaleria();
-    });
-
-    document.getElementById("btnClearCart").addEventListener("click", () => {
-      carrito = {};
-      renderizarTodo();
-    });
-
-    document.querySelectorAll('input[name="formato"], input[name="acabado"]').forEach((radio) => {
-      radio.addEventListener("change", actualizarContadores);
-    });
-
-    const cartModal = document.getElementById("cartModal");
-    const cartSummaryList = document.getElementById("cartSummaryList");
-    const proposalBox = document.getElementById("proposalBox");
-
-    function construirTextoResumen() {
-      const prop = calcularPropuesta();
-      const nombreCliente = document.getElementById("clientName").value.trim() || "No indicado";
-      const promoCliente = document.getElementById("clientPromo").value.trim() || "No indicada";
-
-      const detalleFotos = prop.entradas
-        .map(([nombre, cant]) => `- ${nombre}: ${cant} und.`)
-        .join("\n");
-
-      return [
-        "PEDIDO DE FOTOS — BERNARDTH HUAMANI",
-        `Cliente: ${nombreCliente}`,
-        `Promoción/Sección: ${promoCliente}`,
-        `Formato: ${prop.etiquetaFormato}`,
-        `Acabado: ${prop.acabado}`,
-        `Total de fotos: ${prop.totalFotos} und.`,
-        "Detalle:",
-        detalleFotos,
-        `Subtotal base: S/ ${prop.base.toFixed(2)}`,
-        `Diferencia formato (+30% digital): S/ ${prop.diferenciaDigital.toFixed(2)}`,
-        `TOTAL A CANCELAR: S/ ${prop.totalFinal.toFixed(2)}`,
-        `Pago por Yape al: ${NUMERO_CONTACTO}`,
-        `Entrega programada: ${FECHAS_ENTREGA}`
-      ].join("\n");
-    }
-
-    function abrirModalCarrito() {
-      const prop = calcularPropuesta();
-      if (prop.totalFotos === 0) {
-        cartSummaryList.innerHTML = "<p style='color:var(--muted); margin:0;'>Aún no has seleccionado fotos en el catálogo.</p>";
-        proposalBox.innerHTML = "Selecciona una o más fotos para generar tu propuesta de compra.";
-      } else {
-        cartSummaryList.innerHTML = prop.entradas
-          .map(
-            ([nombre, cant]) => `
-            <div class="summary-row">
-              <span>${nombre}</span>
-              <strong>${cant} und.</strong>
-            </div>
-          `
-          )
-          .join("");
-
-        proposalBox.innerHTML = `
-          <div><strong>Formato:</strong> ${prop.etiquetaFormato}</div>
-          <div><strong>Acabado:</strong> ${prop.acabado}</div>
-          <div><strong>Cantidad total:</strong> ${prop.totalFotos} foto(s)</div>
-          <div><strong>Cálculo base:</strong> S/ ${prop.base.toFixed(2)}</div>
-          <div><strong>Diferencia por formato:</strong> S/ ${prop.diferenciaDigital.toFixed(2)}</div>
-          <div class="total-highlight">Propuesta total a cancelar: S/ ${prop.totalFinal.toFixed(2)}</div>
-          <div style="margin-top:8px; font-size:0.84rem; color:var(--muted);">
-            Yape: <strong>${NUMERO_CONTACTO}</strong> • WhatsApp: <strong>${NUMERO_CONTACTO}</strong><br />
-            Entrega: <strong>${FECHAS_ENTREGA}</strong>
-          </div>
-        `;
-      }
-
-      cartModal.classList.add("open");
-      cartModal.setAttribute("aria-hidden", "false");
-    }
-
-    document.getElementById("btnOpenCart").addEventListener("click", abrirModalCarrito);
-    document.getElementById("btnCloseCart").addEventListener("click", () => {
-      cartModal.classList.remove("open");
-      cartModal.setAttribute("aria-hidden", "true");
-    });
-
-    cartModal.addEventListener("click", (e) => {
-      if (e.target === cartModal) {
-        cartModal.classList.remove("open");
-        cartModal.setAttribute("aria-hidden", "true");
-      }
-    });
-
-    document.getElementById("btnCopySummary").addEventListener("click", async () => {
-      const prop = calcularPropuesta();
-      if (prop.totalFotos === 0) return;
-      const texto = construirTextoResumen();
-      try {
-        await navigator.clipboard.writeText(texto);
-        alert("Propuesta de compra copiada al portapapeles.");
-      } catch {
-        alert("No se pudo copiar automáticamente; puedes enviar el pedido directo por WhatsApp.");
-      }
-    });
-
-    document.getElementById("btnSendWhatsApp").addEventListener("click", () => {
-      const prop = calcularPropuesta();
-      if (prop.totalFotos === 0) {
-        alert("Primero selecciona al menos una foto.");
+      cartItemsEl.innerHTML = "";
+      if (qty === 0) {
+        cartItemsEl.innerHTML = `<p style="color: var(--muted); font-size: 0.9rem;">Aún no has seleccionado ninguna foto.</p>`;
         return;
       }
-      const texto = encodeURIComponent(construirTextoResumen());
-      window.open(`https://wa.me/51${NUMERO_CONTACTO}?text=${texto}`, "_blank", "noopener,noreferrer");
-    });
 
-    inicializarFotosServidor();
-  </script>
-</body>
-</html>
+      list.forEach((file) => {
+        const row = document.createElement("div");
+        row.className = "cart-row";
+        row.innerHTML = `
+          <span><strong>${file}</strong></span>
+          <button type="button" class="btn-danger" style="padding: 4px 10px; font-size: 0.8rem;">Quitar
