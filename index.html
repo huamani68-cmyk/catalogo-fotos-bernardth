@@ -27,6 +27,13 @@
       color: var(--text);
       line-height: 1.5;
       padding-bottom: 48px;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body.privacy-shield .gallery {
+      filter: blur(10px) brightness(0.65);
+      transition: filter 0.12s ease;
     }
 
     header {
@@ -122,6 +129,8 @@
       background: var(--card);
       color: var(--text);
       font-size: 0.92rem;
+      user-select: text;
+      -webkit-user-select: text;
     }
 
     input[type="text"]::placeholder { color: var(--muted); }
@@ -132,6 +141,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
       gap: 16px;
+      transition: filter 0.15s ease;
     }
 
     .photo-card {
@@ -150,6 +160,8 @@
       aspect-ratio: 3 / 4;
       overflow: hidden;
       user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
     }
 
     .photo-frame img {
@@ -157,22 +169,46 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      pointer-events: none;
       -webkit-user-drag: none;
+      -webkit-touch-callout: none;
     }
 
     .watermark-overlay {
       position: absolute;
       inset: 0;
       pointer-events: none;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transform: rotate(-24deg);
-      color: rgba(255, 255, 255, 0.24);
-      font-weight: 800;
-      font-size: 1.1rem;
-      letter-spacing: 2px;
-      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+      display: grid;
+      grid-template-rows: repeat(5, 1fr);
+      place-items: center;
+      padding: 8px 4px;
+      background:
+        repeating-linear-gradient(
+          -26deg,
+          rgba(0, 0, 0, 0.14) 0px,
+          rgba(0, 0, 0, 0.14) 18px,
+          rgba(255, 255, 255, 0.08) 18px,
+          rgba(255, 255, 255, 0.08) 36px
+        ),
+        repeating-linear-gradient(
+          26deg,
+          rgba(0, 0, 0, 0.08) 0px,
+          rgba(0, 0, 0, 0.08) 28px,
+          transparent 28px,
+          transparent 56px
+        );
+    }
+
+    .watermark-label {
+      transform: rotate(-26deg);
+      color: rgba(255, 255, 255, 0.48);
+      font-weight: 900;
+      font-size: 0.92rem;
+      letter-spacing: 1.4px;
+      text-shadow:
+        0 1px 4px rgba(0, 0, 0, 0.95),
+        0 0 2px rgba(0, 0, 0, 0.9);
+      white-space: nowrap;
     }
 
     .photo-body { padding: 12px; }
@@ -387,13 +423,34 @@
     const GITHUB_BRANCH = "main";
     const WHATSAPP_NUMBER = "51923847450";
 
+    // Fotos bloqueadas/ocultas (incluye DSC07178)
+    const HIDDEN_PHOTOS = [
+      "DSC07178.jpg",
+      "DSC07178_2.jpg"
+    ];
+
     const FALLBACK_PHOTOS = [
       "DSC07171.jpg", "DSC07172.jpg", "DSC07173.jpg", "DSC07174.jpg", "DSC07175.jpg",
       "DSC07176.jpg", "DSC07177.jpg", "DSC07178.jpg", "DSC07179.jpg", "DSC07180.jpg",
       "DSC07613.jpg", "DSC07614.jpg", "DSC07615.jpg", "her.jpg", "her2.jpg", "liam.jpg"
     ];
 
-    let photos = [...FALLBACK_PHOTOS];
+    const hiddenExactSet = new Set(HIDDEN_PHOTOS.map((name) => name.trim().toLowerCase()));
+    const hiddenBaseSet = new Set(
+      HIDDEN_PHOTOS.map((name) => name.trim().toLowerCase().replace(/\.(jpe?g|png|webp)$/i, ""))
+    );
+
+    function isPhotoHidden(file) {
+      const lower = file.trim().toLowerCase();
+      const base = lower.replace(/\.(jpe?g|png|webp)$/i, "");
+      return hiddenExactSet.has(lower) || hiddenBaseSet.has(base);
+    }
+
+    function filterVisiblePhotos(list) {
+      return list.filter((file) => !isPhotoHidden(file));
+    }
+
+    let photos = filterVisiblePhotos([...FALLBACK_PHOTOS]);
     const selectedPhotos = new Set();
 
     const galleryEl = document.getElementById("gallery");
@@ -452,8 +509,14 @@
 
         card.innerHTML = `
           <div class="photo-frame">
-            <img src="${file}" alt="${file}" loading="lazy" />
-            <div class="watermark-overlay">Bernardth HUAMANI</div>
+            <img src="${file}" alt="${file}" loading="lazy" draggable="false" />
+            <div class="watermark-overlay">
+              <span class="watermark-label">Bernardth HUAMANI</span>
+              <span class="watermark-label">Bernardth HUAMANI</span>
+              <span class="watermark-label">Bernardth HUAMANI</span>
+              <span class="watermark-label">Bernardth HUAMANI</span>
+              <span class="watermark-label">Bernardth HUAMANI</span>
+            </div>
           </div>
           <div class="photo-body">
             <div class="photo-name">${file}</div>
@@ -462,6 +525,9 @@
             </button>
           </div>
         `;
+
+        card.querySelector(".photo-frame").addEventListener("contextmenu", (e) => e.preventDefault());
+        card.querySelector(".photo-frame").addEventListener("dragstart", (e) => e.preventDefault());
 
         card.querySelector(".photo-btn").addEventListener("click", () => {
           if (selectedPhotos.has(file)) selectedPhotos.delete(file);
@@ -539,14 +605,43 @@
           .filter((item) => item && item.type === "file" && /\.(jpe?g|png|webp)$/i.test(item.name))
           .map((item) => item.name)
           .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }));
-        if (found.length > 0) {
-          photos = found;
+        const visible = filterVisiblePhotos(found);
+        if (visible.length > 0) {
+          photos = visible;
           renderGallery();
         }
       } catch (_) {
         // Mantiene FALLBACK_PHOTOS sin generar promesas no capturadas
       }
     }
+
+    document.addEventListener("contextmenu", (e) => {
+      if (e.target.closest(".photo-card")) e.preventDefault();
+    });
+
+    document.addEventListener("dragstart", (e) => {
+      if (e.target.closest(".photo-card")) e.preventDefault();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      const key = e.key.toLowerCase();
+      if ((e.ctrlKey || e.metaKey) && ["s", "u"].includes(key)) {
+        e.preventDefault();
+      }
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) document.body.classList.add("privacy-shield");
+      else document.body.classList.remove("privacy-shield");
+    });
+
+    window.addEventListener("blur", () => {
+      document.body.classList.add("privacy-shield");
+    });
+
+    window.addEventListener("focus", () => {
+      document.body.classList.remove("privacy-shield");
+    });
 
     btnOpenCartEl.addEventListener("click", () => {
       renderCartModal();
