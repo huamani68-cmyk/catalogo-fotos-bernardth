@@ -19,7 +19,7 @@
       --danger: #dc2626;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -327,7 +327,7 @@
         <button type="button" id="btnClearSearch">Limpiar</button>
       </div>
       <div class="status-bar">
-        <span id="statusText">Cargando fotos desde GitHub...</span>
+        <span id="statusText">Cargando fotos...</span>
         <button type="button" class="btn-danger" id="btnClearCart">Vaciar Carrito</button>
       </div>
     </div>
@@ -389,7 +389,8 @@
 
     const FALLBACK_PHOTOS = [
       "DSC07171.jpg", "DSC07172.jpg", "DSC07173.jpg", "DSC07174.jpg", "DSC07175.jpg",
-      "DSC07176.jpg", "DSC07177.jpg", "DSC07178.jpg", "DSC07179.jpg", "DSC07180.jpg"
+      "DSC07176.jpg", "DSC07177.jpg", "DSC07178.jpg", "DSC07179.jpg", "DSC07180.jpg",
+      "DSC07613.jpg", "DSC07614.jpg", "DSC07615.jpg", "her.jpg", "her2.jpg", "liam.jpg"
     ];
 
     let photos = [...FALLBACK_PHOTOS];
@@ -472,7 +473,31 @@
         galleryEl.appendChild(card);
       });
 
-      statusTextEl.textContent = `Mostrando ${filtered.length} de${photos.length} fotos (Total cargadas: ${photos.length})`; }  function updateCartBadge() { cartCountEl.textContent = String(selectedPhotos.size); }  function renderCartModal() { const list = Array.from(selectedPhotos); const qty = list.length; const format = getSelectedFormat(); const finish = getSelectedFinish(); const pricing = calculatePricing(qty, format);  document.getElementById("sumQty").textContent = String(qty); document.getElementById("sumFormat").textContent = format === "digital" ? "Archivo digital en alta calidad (-30\%)" : "Impresas en laboratorio"; document.getElementById("sumFinish").textContent = finish; document.getElementById("sumBase").textContent = formatMoney(pricing.baseTotal);  const discountRowEl = document.getElementById("discountRow"); if (format === "digital" && qty > 0) { discountRowEl.style.display = "flex"; document.getElementById("sumDiscount").textContent = `- ${formatMoney(pricing.discount)}`;
+      statusTextEl.textContent = `Mostrando ${filtered.length} de ${photos.length} fotos (Total cargadas: ${photos.length})`;
+    }
+
+    function updateCartBadge() {
+      cartCountEl.textContent = String(selectedPhotos.size);
+    }
+
+    function renderCartModal() {
+      const list = Array.from(selectedPhotos);
+      const qty = list.length;
+      const format = getSelectedFormat();
+      const finish = getSelectedFinish();
+      const pricing = calculatePricing(qty, format);
+
+      document.getElementById("sumQty").textContent = String(qty);
+      document.getElementById("sumFormat").textContent = format === "digital"
+        ? "Archivo digital en alta calidad (-30%)"
+        : "Impresas en laboratorio";
+      document.getElementById("sumFinish").textContent = finish;
+      document.getElementById("sumBase").textContent = formatMoney(pricing.baseTotal);
+
+      const discountRowEl = document.getElementById("discountRow");
+      if (format === "digital" && qty > 0) {
+        discountRowEl.style.display = "flex";
+        document.getElementById("sumDiscount").textContent = `- ${formatMoney(pricing.discount)}`;
       } else {
         discountRowEl.style.display = "none";
       }
@@ -490,4 +515,102 @@
         row.className = "cart-row";
         row.innerHTML = `
           <span><strong>${file}</strong></span>
-          <button type="button" class="btn-danger" style="padding: 4px 10px; font-size: 0.8rem;">Quitar
+          <button type="button" class="btn-danger" style="padding: 4px 10px; font-size: 0.8rem;">Quitar</button>
+        `;
+        row.querySelector("button").addEventListener("click", () => {
+          selectedPhotos.delete(file);
+          updateCartBadge();
+          renderGallery();
+          renderCartModal();
+        });
+        cartItemsEl.appendChild(row);
+      });
+    }
+
+    async function loadPhotosFromGitHub() {
+      renderGallery();
+      const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents?ref=${GITHUB_BRANCH}`;
+      try {
+        const resp = await fetch(apiUrl, { cache: "no-store" });
+        if (!resp.ok) return;
+        const data = await resp.json();
+        if (!Array.isArray(data)) return;
+        const found = data
+          .filter((item) => item && item.type === "file" && /\.(jpe?g|png|webp)$/i.test(item.name))
+          .map((item) => item.name)
+          .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }));
+        if (found.length > 0) {
+          photos = found;
+          renderGallery();
+        }
+      } catch (_) {
+        // Mantiene FALLBACK_PHOTOS sin generar promesas no capturadas
+      }
+    }
+
+    btnOpenCartEl.addEventListener("click", () => {
+      renderCartModal();
+      cartModalEl.classList.add("open");
+      cartModalEl.setAttribute("aria-hidden", "false");
+    });
+
+    btnCloseCartEl.addEventListener("click", () => {
+      cartModalEl.classList.remove("open");
+      cartModalEl.setAttribute("aria-hidden", "true");
+    });
+
+    cartModalEl.addEventListener("click", (e) => {
+      if (e.target === cartModalEl) {
+        cartModalEl.classList.remove("open");
+        cartModalEl.setAttribute("aria-hidden", "true");
+      }
+    });
+
+    document.querySelectorAll('input[name="formato"], input[name="acabado"]').forEach((input) => {
+      input.addEventListener("change", () => {
+        if (cartModalEl.classList.contains("open")) renderCartModal();
+      });
+    });
+
+    searchInputEl.addEventListener("input", renderGallery);
+    btnClearSearchEl.addEventListener("click", () => {
+      searchInputEl.value = "";
+      renderGallery();
+    });
+
+    btnClearCartEl.addEventListener("click", () => {
+      selectedPhotos.clear();
+      updateCartBadge();
+      renderGallery();
+      if (cartModalEl.classList.contains("open")) renderCartModal();
+    });
+
+    btnSendWhatsAppEl.addEventListener("click", () => {
+      const list = Array.from(selectedPhotos);
+      if (list.length === 0) {
+        alert("Selecciona al menos una foto antes de enviar tu pedido.");
+        return;
+      }
+
+      const format = getSelectedFormat();
+      const finish = getSelectedFinish();
+      const pricing = calculatePricing(list.length, format);
+
+      const lines = [
+        "Hola Bernardth HUAMANI, quiero realizar este pedido de fotos:",
+        `• Cantidad: ${list.length}`,
+        `• Formato: ${format === "digital" ? "Archivo digital en alta calidad (-30%)" : "Impresas en laboratorio"}`,
+        `• Acabado: ${finish}`,
+        `• Fotos: ${list.join(", ")}`,
+        `• Total a pagar: ${formatMoney(pricing.finalTotal)}`,
+        "Adjunto mi captura de pantalla de Yape para confirmar el pago."
+      ];
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+
+    loadPhotosFromGitHub();
+  </script>
+</body>
+</html>
